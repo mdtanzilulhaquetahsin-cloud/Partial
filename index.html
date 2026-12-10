@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Partial Fraction Calculator — V1.0</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      chtml: { scale: 1.05 },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <p class="eyebrow">SYMBOLIC ALGEBRA TOOL</p>
+      <h1>Partial Fraction Calculator</h1>
+      <p class="subtitle">Enter a rational expression. Get its decomposition, working, and a verification.</p>
+    </header>
+
+    <section class="card input-card">
+      <label for="expression">Rational expression</label>
+      <input id="expression" spellcheck="false" autocomplete="off" value="(x^2 + 3x + 2)/(x^2 - 1)" />
+      <p class="hint">Use x, +, −, *, /, ^ and parentheses. Implicit multiplication works: 3x, 2(x+1), (x+1)(x-1).</p>
+      <div class="actions">
+        <button id="solve" class="primary">Decompose</button>
+        <button id="clear" class="secondary">Clear</button>
+      </div>
+      <div class="examples">
+        <span>Try:</span>
+        <button class="example" data-expression="(2x+3)/((x-1)(x+2))">Distinct factors</button>
+        <button class="example" data-expression="(x^2+1)/((x-1)^2(x+2))">Repeated factor</button>
+        <button class="example" data-expression="(x^3+1)/(x^2-1)">Improper fraction</button>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+    </section>
+
+    <section id="output" class="output" aria-live="polite">
+      <div class="card empty"><strong>Ready.</strong><p>Enter an expression and select Decompose.</p></div>
+    </section>
+
+    <footer>
+      <strong>V1.0 limitations:</strong> The denominator must factor completely into rational linear factors. Irreducible quadratic factors, symbolic parameters, and automatic simplification of arbitrary algebraic factors are not supported yet.
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
